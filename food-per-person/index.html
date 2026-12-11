@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Food Per Person? Party quantity calculator (pasta, rice, meat, salad)</title>
+<meta name="description" content="Free food quantity calculator: pick a dish and the number of guests to get how much pasta, rice, potatoes, meat, chicken, fish, salad, bread, cheese or soup to buy, in grams, kg, oz and lb.">
+<link rel="canonical" href="https://ricco020.github.io/cake-pan-size-converter/food-per-person/">
+<style>
+:root{--ink:#1f2a17;--paper:#f1f4e6;--acc:#2f7d3b;--line:#d4dcc0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:26px 16px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fbfdf5;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;margin:20px 0;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end;margin-bottom:10px}
+label{font:600 12px monospace;text-transform:uppercase}
+input{font:600 17px monospace;padding:6px;border:2px solid var(--ink);background:#fff;display:block;width:110px}
+table{border-collapse:collapse;width:100%;font:15px monospace}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+td input[type=checkbox]{width:auto;display:inline}
+.big{font:800 34px Georgia,serif;color:var(--acc)}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#eef7e8}
+.app a,p a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>12 guests for dinner. <em>How much do you buy?</em></h1>
+<p>Enter the number of adult guests, tick what is on the menu and get the quantity to buy for each dish, in metric and in US units. The amounts per person are the same household guidelines used in our recipe app for one adult main-course serving.</p>
+
+<section class="card">
+<div class="row"><label>Adult guests<input id="g" type="number" min="1" max="500" step="1" value="12"></label>
+<label>Appetite<select id="k" style="font:600 17px monospace;padding:6px;border:2px solid var(--ink);display:block"><option value="0.75">Light (x0.75)</option><option value="1" selected>Normal (x1)</option><option value="1.25">Hearty (x1.25)</option></select></label></div>
+<table id="t"><thead><tr><th></th><th>Food</th><th>Per person</th><th>Total</th><th>US</th></tr></thead><tbody></tbody></table>
+<p id="sum"></p>
+</section>
+
+<h2>Quantities per adult, at a glance</h2>
+<table><tr><th>Food</th><th>Per adult</th><th>For 10</th><th>For 25</th></tr>
+<tr><td>Pasta (dry)</td><td>100 g (3.5 oz)</td><td>1 kg (2.2 lb)</td><td>2.5 kg (5.5 lb)</td></tr>
+<tr><td>Rice (dry)</td><td>75 g (2.6 oz)</td><td>750 g (1.7 lb)</td><td>1.9 kg (4.1 lb)</td></tr>
+<tr><td>Potatoes</td><td>250 g (8.8 oz)</td><td>2.5 kg (5.5 lb)</td><td>6.3 kg (13.8 lb)</td></tr>
+<tr><td>Red meat</td><td>180 g (6.3 oz)</td><td>1.8 kg (4 lb)</td><td>4.5 kg (9.9 lb)</td></tr>
+<tr><td>Chicken</td><td>200 g (7.1 oz)</td><td>2 kg (4.4 lb)</td><td>5 kg (11 lb)</td></tr>
+<tr><td>Fish</td><td>170 g (6 oz)</td><td>1.7 kg (3.7 lb)</td><td>4.3 kg (9.4 lb)</td></tr>
+<tr><td>Leaf salad</td><td>60 g (2.1 oz)</td><td>600 g (1.3 lb)</td><td>1.5 kg (3.3 lb)</td></tr></table>
+
+<h2>Good to know</h2>
+<p>These are guidelines for one adult main course, not nutrition advice. Weights are raw or dry as bought (dry pasta and rice roughly double or more once cooked). When several mains are served together, guests take less of each: pick the light appetite setting.</p>
+<p>Baking for the party as well? Our <a href="../">cake pan size converter</a> scales a cake recipe to the pan you own.</p>
+
+<div class="app">
+<strong>Planning meals often?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.portioncalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dfood-per-person">Recipe Portion Calculator 2027</a> has this per-guest helper, scales a pasted recipe to any number of servings, converts cups to grams per ingredient and pan sizes. It works offline and shows ads, with an optional paid upgrade.
+</div>
+</main>
+<script>
+const F=[["Pasta (dry)",100,1],["Rice (dry)",75,0],["Potatoes",250,0],["Couscous (dry)",70,0],["Red meat",180,0],["Chicken",200,1],["Fish",170,0],["Vegetables",150,1],["Leaf salad",60,1],["Bread",60,1],["Cheese",40,0],["Soup",300,0]];
+const $=id=>document.getElementById(id),tb=$("t").querySelector("tbody");
+F.forEach((f,i)=>{const tr=document.createElement("tr");tr.innerHTML=`<td><input type="checkbox" id="c${i}" ${f[2]?"checked":""}></td><td>${f[0]}</td><td>${f[1]} g</td><td id="m${i}"></td><td id="u${i}"></td>`;tb.appendChild(tr)});
+function met(g){return g>=1000?(Math.round(g/100)/10)+" kg":Math.round(g)+" g"}
+function us(g){const oz=g/28.3495;return oz>=16?(Math.round(g/453.592*10)/10)+" lb":(Math.round(oz*10)/10)+" oz"}
+function render(){
+ const n=Math.max(1,Math.round(+$("g").value||1)),k=+$("k").value;let tot=0;
+ F.forEach((f,i)=>{const g=f[1]*n*k,on=$("c"+i).checked;$("m"+i).textContent=on?met(g):"";$("u"+i).textContent=on?us(g):"";if(on)tot+=g});
+ $("sum").innerHTML=`Total food to buy for ${n} guests: <span class="big">${met(tot)}</span> (${us(tot)})`;
+}
+document.addEventListener("input",render);document.addEventListener("change",render);render();
+</script>
+</body>
+</html>
